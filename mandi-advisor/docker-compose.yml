@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mandi_advisor_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mandi_user
+      POSTGRES_PASSWORD: mandi_secure_password
+      POSTGRES_DB: mandi_advisor
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mandi_user -d mandi_advisor"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: mandi_advisor_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://mandi_user:mandi_secure_password@db:5432/mandi_advisor
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-change-in-prod}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  pgdata:

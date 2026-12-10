@@ -1,0 +1,42 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+  body {
+    background-color: #f6f8f4;
+    color: #1e293b;
+  }
+}
+
+.agri-card {
+  @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm transition-all duration-200;
+}
+
+.agri-card-hover {
+  @apply agri-card hover:shadow-md hover:border-agri-300;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-agri-800 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-agri-900 active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-agri-700 bg-white px-5 py-3 text-sm font-semibold text-agri-800 hover:bg-agri-50 active:scale-[0.99] transition-all;
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-agri-600 focus:outline-none focus:ring-2 focus:ring-agri-500/20;
+}
+
+/* Custom Leaflet z-index fix inside layout */
+.leaflet-container {
+  z-index: 1;
+  font-family: inherit;
+}
